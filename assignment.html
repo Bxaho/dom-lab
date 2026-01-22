@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 2 – DOM Manipulation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        #box {
+            width: 150px;
+            padding: 10px;
+            background-color: lightgray;
+            margin: 10px 0;
+        }
+        button {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+<h1>DOM Manipulation Lab 2</h1>
+
+<!-- TASK 1 -->
+<h3>Task 1: Read Text from DOM</h3>
+<p id="message">Welcome to JavaScript</p>
+<button id="readBtn">Read Text</button>
+
+<hr>
+
+<!-- TASK 2 -->
+<h3>Task 2: Change Text Dynamically</h3>
+<h2 id="title">Original Title</h2>
+<button id="changeBtn">Change</button>
+
+<hr>
+
+<!-- TASK 3 -->
+<h3>Task 3: Change Style Using JS</h3>
+<p id="para">Style me!</p>
+<button id="styleBtn">Apply Style</button>
+
+<hr>
+
+<!-- TASK 4 -->
+<h3>Task 4: Show / Hide Element</h3>
+<div id="box">I am visible</div>
+<button id="toggleBtn">Toggle</button>
+
+<hr>
+
+<!-- TASK 5 & 6 -->
+<h3>Task 5 & 6: Create & Remove Element</h3>
+<button id="addBtn">Add Paragraph</button>
+<div id="container"></div>
+
+<hr>
+
+<!-- TASK 7 -->
+<h3>Task 7: Input → Output</h3>
+<input type="text" id="nameInput" placeholder="Enter your name">
+<button id="showName">Show</button>
+<p id="output"></p>
+
+<hr>
+
+<!-- TASK 8 -->
+<h3>Task 8: Counter App</h3>
+<button id="minus">-</button>
+<span id="count">0</span>
+<button id="plus">+</button>
+
+<script>
+    // TASK 1
+    document.getElementById("readBtn").addEventListener("click", function () {
+        const text = document.getElementById("message").textContent;
+        alert(text);
+    });
+
+    // TASK 2
+    document.getElementById("changeBtn").addEventListener("click", function () {
+        document.getElementById("title").textContent = "Updated Title";
+    });
+
+    // TASK 3
+    document.getElementById("styleBtn").addEventListener("click", function () {
+        const p = document.getElementById("para");
+        p.style.color = "blue";
+        p.style.fontSize = "20px";
+    });
+
+    // TASK 4
+    document.getElementById("toggleBtn").addEventListener("click", function () {
+        const box = document.getElementById("box");
+        box.style.display = box.style.display === "none" ? "block" : "none";
+    });
+
+    // TASK 5 & 6
+    document.getElementById("addBtn").addEventListener("click", function () {
+        const p = document.createElement("p");
+        p.textContent = "New paragraph added! (Click to remove)";
+
+        p.addEventListener("click", function () {
+            p.remove();
+        });
+
+        document.getElementById("container").appendChild(p);
+    });
+
+    // TASK 7
+    document.getElementById("showName").addEventListener("click", function () {
+        const name = document.getElementById("nameInput").value;
+        document.getElementById("output").textContent = "Hello " + name;
+    });
+
+    // TASK 8
+    let count = 0;
+
+    document.getElementById("plus").addEventListener("click", function () {
+        count++;
+        document.getElementById("count").textContent = count;
+    });
+
+    document.getElementById("minus").addEventListener("click", function () {
+        count--;
+        document.getElementById("count").textContent = count;
+    });
+</script>
+
+</body>
+</html>
